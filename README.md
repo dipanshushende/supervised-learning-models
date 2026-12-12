@@ -1,15 +1,15 @@
 <div align="center">
 
-# Supervised Learning Models: House Price & Titanic Survival Prediction
+# House Price Prediction Model (Linear Regression)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-Web_App-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML_Models-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-Linear_Regression-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-Data_Processing-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
 
-An interactive Flask web dashboard demonstrating end-to-end supervised machine learning workflows—combining **Linear Regression** for residential property valuation and **Logistic Regression** for binary survival classification.
+An interactive Flask web application that trains a **Linear Regression** model on residential housing data (`Housing.csv`), evaluates model performance ($R^2$ and MSE), visualizes actual vs. predicted prices, and provides a real-time price estimator.
 
-[Quick Start](#-quick-start) • [Model Architecture](#-model-overview) • [Live Inference](#-interactive-dashboard) • [Project Structure](#-project-structure)
+[Quick Start](#-quick-start) • [Model Overview](#-model-overview) • [Features](#-interactive-features) • [Project Structure](#-project-structure)
 
 </div>
 
@@ -17,32 +17,33 @@ An interactive Flask web dashboard demonstrating end-to-end supervised machine l
 
 ## 📊 Model Overview
 
-| Task | Algorithm | Dataset | Preprocessing | Evaluation Metrics |
-| :--- | :--- | :--- | :--- | :--- |
-| **House Price Prediction** | Linear Regression | `Housing.csv` | Median imputation & One-Hot Encoding | $R^2$ Score, Mean Squared Error (MSE) |
-| **Survival Classification** | Logistic Regression | `Titanic-Dataset.csv` | Missing value imputation & dummy encoding | Classification Accuracy, Confusion Matrix |
+| Component | Details |
+| :--- | :--- |
+| **Algorithm** | Multiple Linear Regression (`scikit-learn`) |
+| **Dataset** | `Housing.csv` (Residential property features & prices) |
+| **Preprocessing** | Median imputation for numerical features; One-Hot Encoding (`drop_first=True`) for categorical variables |
+| **Train / Test Split** | 80% Training / 20% Testing (`random_state=42`) |
+| **Evaluation Metrics** | $R^2$ Score (Coefficient of Determination) & Mean Squared Error (MSE) |
 
 ---
 
-## 🖥️ Interactive Dashboard
+## 🖥️ Interactive Features
 
-<details>
-<summary><b>1. House Price Prediction Module (Click to expand)</b></summary>
+<details open>
+<summary><b>1. Automated Data Pipeline & Evaluation</b></summary>
 <br>
 
-- **Automated Feature Encoding:** Converts binary attributes (`mainroad`, `airconditioning`, `guestroom`, `basement`, `hotwaterheating`, `prefarea`) and multi-class `furnishingstatus` into numerical features.
-- **Visual Diagnostics:** Renders an **Actual vs. Predicted** scatter plot against the ideal $y = x$ reference line directly in the browser.
-- **Custom Estimator:** Allows users to input square footage, bedrooms, bathrooms, stories, parking spaces, and amenities to compute real-time price estimates.
+- **Categorical Encoding:** Automatically converts binary indicators (`mainroad`, `guestroom`, `basement`, `hotwaterheating`, `airconditioning`, `prefarea`) and multi-class `furnishingstatus` into numerical dummy variables.
+- **Performance Metrics:** Computes and displays the test-set **$R^2$ Score** and **Mean Squared Error (MSE)** directly on the dashboard.
 
 </details>
 
-<details>
-<summary><b>2. Titanic Survival Prediction Module (Click to expand)</b></summary>
+<details open>
+<summary><b>2. Visual Diagnostics & Live Inference</b></summary>
 <br>
 
-- **Data Cleaning Pipeline:** Imputes missing `Age` values with the median and `Embarked` ports with the mode before encoding categorical variables.
-- **Visual Diagnostics:** Generates a **Confusion Matrix Heatmap** highlighting True Positives, True Negatives, False Positives, and False Negatives on the 20% held-out test split.
-- **Passenger Simulator:** Predicts survival outcomes (`0` or `1`) along with exact survival probability percentages for custom passenger profiles.
+- **Actual vs. Predicted Plot:** Renders a scatter plot comparing true housing prices against model predictions along the ideal $y = x$ reference line.
+- **Custom Price Estimator:** Interactive web form allowing users to input square footage (`area`), `bedrooms`, `bathrooms`, `stories`, `parking`, `mainroad`, `airconditioning`, and `furnishingstatus` to generate instant house price predictions.
 
 </details>
 
@@ -51,8 +52,7 @@ An interactive Flask web dashboard demonstrating end-to-end supervised machine l
 ## 📁 Project Structure
 
 ```text
-├── app.py                 # Flask server, ML pipelines, Matplotlib/Seaborn plots & HTML UI
-├── Housing.csv            # Residential housing features and sale prices
-├── Titanic-Dataset.csv    # Passenger demographics and survival labels
-├── requirements.txt       # Python package dependencies
+├── app.py                 # Flask web server, Linear Regression pipeline, Matplotlib plot & UI
+├── Housing.csv            # Residential housing dataset
+├── requirements.txt       # Python dependencies
 └── README.md              # Project documentation
